@@ -1,12 +1,27 @@
-import { useMatches } from "react-router"
-import { Button } from "~/components/ui/button"
-import { Separator } from "~/components/ui/separator"
-import { SidebarTrigger } from "~/components/ui/sidebar"
+import { Button } from "~/components/ui/button";
+import { Separator } from "~/components/ui/separator";
+import { SidebarTrigger } from "~/components/ui/sidebar";
+import { useLocation } from "react-router";
+
+const ROUTE_TITLES: Record<string, string> = {
+  "/": "Dashboard",
+  "/dashboard": "Dashboard",
+  "/tasks": "Tasks",
+  "/users": "Users",
+  "/task/new": "Nova Task",
+  "/task/edit": "Editar Task",
+};
 
 export function SiteHeader() {
-  const matches = useMatches()
-  const currentMatch = matches[matches.length - 1]
-  const title = (currentMatch?.handle as { title?: string })?.title || "Dashboard"
+  const location = useLocation();
+
+  const getPageTitle = () => {
+    // Check if we're on a dynamic route first
+    if (location.pathname.startsWith("/task/edit/")) {
+      return "Edit Task";
+    }
+    return ROUTE_TITLES[location.pathname] || "Not Found";
+  };
 
   return (
     <header className="flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
@@ -16,7 +31,7 @@ export function SiteHeader() {
           orientation="vertical"
           className="mx-2 data-[orientation=vertical]:h-4"
         />
-        <h1 className="text-base font-medium">{title}</h1>
+        <h1 className="text-base font-medium">{getPageTitle()}</h1>
         <div className="ml-auto flex items-center gap-2">
           <Button variant="ghost" asChild size="sm" className="hidden sm:flex">
             <a
@@ -31,5 +46,5 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
-  )
+  );
 }

@@ -1,6 +1,15 @@
-import TaskList from "~/features/tasks/task-list";
+import TasksList from "~/features/tasks/task-list";
+
+export const handle = {
+  title: "Tarefas",
+}
 
 
-export default function() {
-  return <TaskList/>
+export async function loader() {
+
+  return {};
+}
+
+export default function () {
+  return <TasksList />;
 }
