@@ -1,0 +1,41 @@
+---
+alwaysApply: true
+---
+
+
+# React Router 7 Project Guidelines
+
+
+## Documentation Resources
+
+- Refer to the following documentation pages for guidance:
+  - https://reactrouter.com/start/data/routing
+  - @Route Module
+  - @Rendering
+  - @Data Loading
+  - @Actions
+  - @Navigating
+
+## Package Installation
+
+- Do **not** install Remix packages; they are incompatible with React
+
+Router 7.
+
+## Data Loading
+
+- Prefer server-side data loading over client-side unless otherwise specified.
+- Data loading should always occur on route modules and never on the feature components.
+
+## import Statements
+
+- Use `~` for imports insteads of relative paths.
+- Use `'react-router'` for React Router tools, not `react-router-dom`.
+
+
+## Ui Components
+
+- Use Shadcn UI for building the UI. Exclusively.
+- Use icons from Lucide React tools, Exclusively.
+- Installed Shadcn UI components are located in `~/components/ui`.
+- If a component is missing, install it using Shadcn's CLI. 
